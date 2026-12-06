@@ -23,6 +23,14 @@ function main(): void {
   if (line.includes("\n") || line.includes("\r")) {
     throw new Error("call must be a single line");
   }
+  // The judge scores number + reason paired: the line must carry one
+  // definite dollar price and end on a complete reasoning sentence.
+  if (!/\$\d{1,3}(,\d{3})+/.test(line)) {
+    throw new Error("call must contain one definite dollar price");
+  }
+  if (!line.endsWith(".")) {
+    throw new Error("call must end on a complete sentence");
+  }
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, "entry.txt"), line, { encoding: "utf8", mode: 0o644 });
